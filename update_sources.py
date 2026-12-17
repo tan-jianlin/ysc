@@ -232,36 +232,66 @@ def idna_url(url):
 _FETCH_CACHE = {}
 
 
+# 镜像兜底：2026-12-17 迁到飞牛 NAS 实测，家里宽带下 raw.githubusercontent.com
+# 被 DNS 污染成 0.0.0.0、直连必失败；cdn.jsdelivr.net 偶发超时。下载失败时
+# 按原路径换同内容的镜像再试一次，避免把本来可用的源误判成死源。
+_FETCH_MIRROR_RULES = (
+    ('https://raw.githubusercontent.com/',
+     'https://gh-proxy.com/https://raw.githubusercontent.com/'),
+    ('https://cdn.jsdelivr.net/', 'https://cdn.jsdmirror.com/'),
+)
+
+
+def _mirror_fallbacks(url):
+    out = []
+    for prefix, replacement in _FETCH_MIRROR_RULES:
+        if url.startswith(prefix) and 'gh-proxy.com' not in url:
+            out.append(replacement + url[len(prefix):])
+    return out
+
+
+def _fetch_once(url, limit):
+    """真正发一次请求；返回文本，失败抛异常。"""
+    url = idna_url(url)
+    req = urllib.request.Request(url, headers={
+        'User-Agent': 'okhttp/3.12.1',
+        'Accept-Encoding': 'identity',
+    })
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        body = resp.read(limit + 1)
+        if len(body) > limit:
+            log("  内容超过上限 %d 字节，跳过 %s" % (limit, url))
+            return None
+        enc = resp.headers.get('Content-Encoding', '')
+        if enc.lower() == 'gzip':
+            import gzip
+            import io
+            try:
+                body = gzip.GzipFile(fileobj=io.BytesIO(body)).read()
+            except Exception:
+                pass
+        return body.decode('utf-8', 'ignore')
+
+
 def fetch(url, limit=DOWNLOAD_LIMIT):
-    """下载 URL 内容，返回文本；失败返回 None（兼容 gzip、中文域名）"""
+    """下载 URL 内容，返回文本；失败返回 None（兼容 gzip、中文域名、镜像兜底）"""
     cache_key = (url, limit)
     if cache_key in _FETCH_CACHE:
         return _FETCH_CACHE[cache_key]
-    try:
-        url = idna_url(url)
-        req = urllib.request.Request(url, headers={
-            'User-Agent': 'okhttp/3.12.1',
-            'Accept-Encoding': 'identity',
-        })
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            body = resp.read(limit + 1)
-            if len(body) > limit:
-                log("  内容超过上限 %d 字节，跳过 %s" % (limit, url))
+    candidates = [url] + _mirror_fallbacks(url)
+    for i, u in enumerate(candidates):
+        try:
+            text = _fetch_once(u, limit)
+            if text is None:
                 return None
-            enc = resp.headers.get('Content-Encoding', '')
-            if enc.lower() == 'gzip':
-                import gzip
-                import io
-                try:
-                    body = gzip.GzipFile(fileobj=io.BytesIO(body)).read()
-                except Exception:
-                    pass
-            text = body.decode('utf-8', 'ignore')
             _FETCH_CACHE[cache_key] = text
             return text
-    except Exception as e:
-        log("  下载失败 %s : %s" % (url, e))
-        return None
+        except Exception as e:
+            if i < len(candidates) - 1:
+                log("  下载失败 %s : %s（改用镜像重试）" % (u, e))
+            else:
+                log("  下载失败 %s : %s" % (u, e))
+    return None
 
 
 def validate(content):

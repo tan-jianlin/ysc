@@ -6,16 +6,8 @@
       "url": "https://cdn.jsdelivr.net/gh/Lightconer/tvbox-ysc-config@main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json"
     },
     {
-      "name": "饭太硬多仓",
-      "url": "http://饭太硬.top/tv"
-    },
-    {
       "name": "TVBox官方聚合",
       "url": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"
-    },
-    {
-      "name": "巧儿影视",
-      "url": "https://cdn.qiaoji8.com/tvbox.json"
     },
     {
       "name": "小马源",
@@ -24,10 +16,6 @@
     {
       "name": "YSC全量源",
       "url": "https://jihulab.com/mengzhu2/ysc/-/raw/main/YSC.json"
-    },
-    {
-      "name": "HGYX影视",
-      "url": "https://api.hgyx.vip/hgyx.json"
     },
     {
       "name": "聚玩盒子4K",

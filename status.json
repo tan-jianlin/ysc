@@ -1,28 +1,28 @@
 {
   "https://szyyds.cn/tv/x.json": {
     "name": "小马源",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
-    "note": "单仓OK(站点抽查4/5) 搜索4/5",
-    "search": "4/5",
-    "search_hit": 4,
+    "note": "单仓OK(站点抽查2/5) 搜索1/5",
+    "search": "1/5",
+    "search_hit": 1,
     "search_tried": 5
   },
   "https://api.hgyx.vip/hgyx.json": {
     "name": "HGYX影视",
     "last_ok": "2026-11-04",
-    "fail_days": 1,
+    "fail_days": 2,
     "status": "fail",
     "note": "下载失败",
     "search": "2/5",
     "search_hit": 2,
     "search_tried": 5,
-    "last_fail_date": "2026-11-05"
+    "last_fail_date": "2026-12-17"
   },
   "http://xhztv.top/4k.json": {
     "name": "聚玩盒子4K",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "单仓OK(宽松)(站点抽查3/5) 搜索2/5",
@@ -32,66 +32,67 @@
   },
   "https://9280.kstore.space/wex.json": {
     "name": "王二小备用",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "单仓OK"
   },
   "https://6758.kstore.space/1.json": {
     "name": "青龙",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
-    "note": "单仓OK(宽松)(站点抽查1/1)"
+    "note": "单仓OK(宽松)(站点抽查5/5)"
   },
   "https://gitee.com/tan-jianlin/ysc/raw/master/live_source.json": {
     "name": "电视直播",
-    "last_ok": "2026-12-16",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
-    "note": "直播OK | 境外频道 67% 可播(350/526)"
+    "note": "直播OK | 境外频道 11% 可播(60/526)"
   },
   "https://jihulab.com/mengzhu2/ysc/-/raw/main/YSC.json": {
     "name": "YSC全量源",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
-    "search": "4/5",
-    "search_hit": 4,
+    "search": "3/5",
+    "search_hit": 3,
     "status": "ok",
-    "note": "单仓OK(站点抽查4/5) 搜索4/5",
+    "note": "单仓OK(站点抽查3/5) 搜索3/5",
     "search_tried": 5
   },
   "https://jihulab.com/ygbh1/box/-/raw/main/dcang/dc.json": {
     "name": "月光宝盒",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "多仓OK"
   },
   "http://ztha.top/TVBox/GYCK.json": {
     "name": "挺好分享",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "多仓OK"
   },
   "http://home.jundie.top:81/top98.json": {
-    "name": "俊哥源",
+    "name": "🚀俊佬在线",
     "last_ok": "2026-10-31",
-    "fail_days": 0,
-    "status": "ok",
-    "note": "单仓OK(站点抽查1/1)"
+    "fail_days": 1,
+    "status": "fail",
+    "note": "下载失败",
+    "last_fail_date": "2026-12-17"
   },
   "http://xmbjm.fh4u.org/dc.txt": {
     "name": "拾光多仓",
-    "last_ok": "2026-10-31",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "多仓OK"
   },
   "http://xhztv.top/dc": {
     "name": "小盒子多仓",
-    "last_ok": "2026-10-30",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "多仓OK"
@@ -115,20 +116,20 @@
   },
   "http://tvbox.王二小放牛娃.top": {
     "name": "🚀王二小线",
-    "last_ok": "2026-11-04",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "单仓OK"
   },
   "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/jsm.json": {
     "name": "jsm大而全",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
-    "search": "3/5",
+    "search": "4/5",
     "search_tried": 5,
-    "search_hit": 3,
+    "search_hit": 4,
     "status": "ok",
-    "note": "单仓OK(站点抽查5/5) 搜索3/5"
+    "note": "单仓OK(站点抽查4/5) 搜索4/5"
   },
   "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/fty.json": {
     "name": "饭太硬fty",
@@ -146,7 +147,7 @@
   },
   "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json": {
     "name": "🚀高天流云",
-    "last_ok": "2026-11-03",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "单仓OK"
@@ -162,27 +163,27 @@
   },
   "https://ztha.top/TVBox/thdjk.json": {
     "name": "📛挺好分享",
-    "last_ok": "2026-11-03",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "单仓OK"
   },
   "http://hucongrong.web3v.work/风水/fxz/fxz.json": {
     "name": "🚀分享者线",
-    "last_ok": "2026-11-03",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
     "note": "单仓OK(宽松)"
   },
   "https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json": {
     "name": "SVIP📚在线",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "search": "2/5",
     "search_tried": 5,
     "search_hit": 2,
     "status": "ok",
-    "note": "单仓OK(宽松)(站点抽查5/5) 搜索2/5"
+    "note": "单仓OK(宽松)(站点抽查4/5) 搜索2/5"
   },
   "https://jiekou.netlify.app/svip.json": {
     "name": "VIP📚在线",
@@ -197,32 +198,52 @@
   },
   "https://clun.top/box.json": {
     "name": "Clun📚在线",
-    "last_ok": "2026-11-05",
-    "fail_days": 0,
-    "search": "3/5",
-    "search_tried": 5,
-    "search_hit": 3,
-    "status": "ok",
-    "note": "单仓OK(站点抽查4/5) 搜索3/5"
-  },
-  "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json": {
-    "name": "心魔📚在线",
-    "last_ok": "2026-11-05",
-    "fail_days": 0,
-    "search": "2/5",
-    "search_tried": 5,
-    "search_hit": 2,
-    "status": "ok",
-    "note": "单仓OK(站点抽查4/5) 搜索2/5"
-  },
-  "http://szyyds.cn/tv/x.json": {
-    "name": "小马📚在线",
-    "last_ok": "2026-11-05",
+    "last_ok": "2026-12-17",
     "fail_days": 0,
     "search": "4/5",
     "search_tried": 5,
     "search_hit": 4,
     "status": "ok",
-    "note": "单仓OK(站点抽查4/5) 搜索4/5"
+    "note": "单仓OK(站点抽查5/5) 搜索4/5"
+  },
+  "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json": {
+    "name": "心魔📚在线",
+    "last_ok": "2026-12-17",
+    "fail_days": 0,
+    "search": "1/5",
+    "search_tried": 5,
+    "search_hit": 1,
+    "status": "ok",
+    "note": "单仓OK(站点抽查3/5) 搜索1/5"
+  },
+  "http://szyyds.cn/tv/x.json": {
+    "name": "小马📚在线",
+    "last_ok": "2026-12-17",
+    "fail_days": 0,
+    "search": "1/5",
+    "search_tried": 5,
+    "search_hit": 1,
+    "status": "ok",
+    "note": "单仓OK(站点抽查2/5) 搜索1/5"
+  },
+  "https://cdn.jsdelivr.net/gh/Lightconer/tvbox-ysc-config@main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json": {
+    "name": "Lightconer聚合(每日自动更新)",
+    "last_ok": "2026-12-17",
+    "fail_days": 0,
+    "search": "1/5",
+    "search_tried": 5,
+    "search_hit": 1,
+    "status": "ok",
+    "note": "单仓OK(站点抽查2/5) 搜索1/5"
+  },
+  "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json": {
+    "name": "TVBox官方聚合",
+    "last_ok": "2026-12-17",
+    "fail_days": 0,
+    "search": "2/5",
+    "search_tried": 5,
+    "search_hit": 2,
+    "status": "ok",
+    "note": "单仓OK(站点抽查2/5) 搜索2/5"
   }
 }
