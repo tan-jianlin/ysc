@@ -49,7 +49,7 @@
     "last_ok": "2026-12-17",
     "fail_days": 0,
     "status": "ok",
-    "note": "直播OK | 境外频道 67% 可播(351/526)"
+    "note": "直播OK | 境外体检未生效(仅9%可用,疑本机网络异常,已保留原样)"
   },
   "https://jihulab.com/mengzhu2/ysc/-/raw/main/YSC.json": {
     "name": "YSC全量源",

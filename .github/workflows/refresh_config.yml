@@ -1,9 +1,9 @@
 name: 影视仓源配置自动同步
 
+# 2026-12-17：NAS 已接管每日点播源验证与 config 生成（update_sources.py 按实测结果写 config）。
+# 这里若继续定时用 source_pool.json 重建 config，会把 NAS 已淘汰的死源又加回来，故取消定时，
+# 只保留手动触发；source_pool.json 仅作为手工重置 config 的种子。
 on:
-  schedule:
-    # 北京时间 01:00（UTC 17:00），与直播更新(北京时间 12:00)错峰，避免互相冲突
-    - cron: '0 17 * * *'
   workflow_dispatch: # 允许手动触发
 
 # 与 update.yml 一致：新建仓库默认 GITHUB_TOKEN 对 contents 只读，必须显式开写

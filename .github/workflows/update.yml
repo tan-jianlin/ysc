@@ -1,9 +1,9 @@
 name: 影视仓接口自动更新
 
+# 2026-12-17：每日更新已迁到家里的飞牛 NAS（/vol1/1000/ysc，每天 12:45 磁盘 cron 跑
+# update_sources.py 做完整验证 + 直播保鲜 + 推送）。GitHub 侧不再定时运行，避免与 NAS
+# 互相覆盖；这里只保留手动触发，作为 NAS 故障时的应急通道。
 on:
-  schedule:
-    # 每天 UTC 4点 = 北京时间 12点
-    - cron: '0 4 * * *'
   workflow_dispatch: # 允许手动触发
 
 # 关键：2023 年之后新建的仓库，GITHUB_TOKEN 默认对 contents 只读。
