@@ -136,16 +136,16 @@ SITE_CHECK_N = 5
 # 额外并入直播列表的国外频道源：(分组标签, m3u 地址, 最多并入条数, 分组名)
 # 用 iptv-org 的公开列表，github.io 在国内可直连；每个源限量，避免列表膨胀到几千条拖慢电视
 # 港台单独补源，并并入主源已有的"🌊港·澳·台"分组，不再单开两个分组
+# 2026-12-19 用户确认：境外台（美/英/日/韩/德/新）全是新闻/卡通/购物/宗教台，
+# 实测 12 个英国台里 6 死 5 慢、12 个日本台里 9 死，点了全转圈；影视内容走点播区。
+# 故整组停采；港·澳·台保留（eTV 等实测可播）。
 EXTRA_LIVE_SOURCES = [
-    ("美国", "https://iptv-org.github.io/iptv/countries/us.m3u", 150, "🌍美国"),
-    ("英国", "https://iptv-org.github.io/iptv/countries/uk.m3u", 120, "🌍英国"),
-    ("德国", "https://iptv-org.github.io/iptv/countries/de.m3u", 80, "🌍德国"),
-    ("韩国", "https://iptv-org.github.io/iptv/countries/kr.m3u", 60, "🌍韩国"),
-    ("日本", "https://iptv-org.github.io/iptv/countries/jp.m3u", 40, "🌍日本"),
-    ("新加坡", "https://iptv-org.github.io/iptv/countries/sg.m3u", 40, "🌍新加坡"),
     ("香港", "https://iptv-org.github.io/iptv/countries/hk.m3u", 60, "🌊港·澳·台"),
     ("台湾", "https://iptv-org.github.io/iptv/countries/tw.m3u", 60, "🌊港·澳·台"),
 ]
+
+# 需要从主源/额外源里整组剔除的分组（用户 2026-12-19 确认境外台全剔）
+DROP_GROUPS = ('🌍美国', '🌍英国', '🌍日本', '🌍韩国', '🌍德国', '🌍新加坡')
 
 # 直播分组排序：境外频道紧跟央视/卫视，不再排在 53 个分组的最后面
 # （2026-10-17 用户反馈"根本看不到外国台"，实际是分组排到最末尾，翻不到）
@@ -1074,6 +1074,31 @@ def filter_blocked_hosts(text):
     return '\n'.join(out) + '\n'
 
 
+def strip_groups(text, groups=None):
+    """按 group-title 整组剔除（用户 2026-12-19 确认境外台全剔）。
+
+    主源 vbskycn 自带少量 🌍 组，EXTRA_LIVE_SOURCES 已停采境外，
+    这里在 merge 之后兜底清除，确保列表里不再出现点了转圈的境外新闻台。
+    """
+    groups = groups or DROP_GROUPS
+    if not groups:
+        return text
+    blocks = parse_m3u_blocks(text)
+    header = text.splitlines()[0].strip() if text.strip() else '#EXTM3U'
+    out, dropped = [header], 0
+    for extinf, middle, url in blocks:
+        m = re.search(r'group-title="([^"]*)"', extinf)
+        if m and m.group(1) in groups:
+            dropped += 1
+            continue
+        out.append(extinf)
+        out.extend(middle)
+        out.append(url)
+    if dropped:
+        log("境外组剔除：去掉 %d 条（分组 %s）" % (dropped, '/'.join(groups)))
+    return '\n'.join(out) + '\n'
+
+
 def merge_extra_live(main_text):
     """把国外频道源并入主直播列表，按 URL 去重，并给它们单独分组"""
     blocks = parse_m3u_blocks(main_text)
@@ -1441,6 +1466,8 @@ def refresh_live():
         return False
     content = filter_blocked_hosts(content)
     merged = merge_extra_live(content)
+    # 境外台整组剔除（用户 2026-12-19 确认：新闻/购物台打不开还占位置）
+    merged = strip_groups(merged)
     # 同名频道（央视/卫视）多线路测速择快：HF CDN 源与 vbskycn 同名，
     # 不择优则电视可能选到个人 IP 慢节点（CCTV8 144KB/s 一直转圈）。
     merged = prefer_fast_same_name(merged)
