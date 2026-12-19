@@ -160,9 +160,12 @@ OVERSEAS_GROUPS = ('🌊港·澳·台', '🌍美国', '🌍英国', '🌍日本'
 # 结果 status 里照样写"直播OK"，等于当天这次体检悄悄作废、对外看起来却是绿灯。
 LIVE_HEALTH = {}
 
-# 合并时跳过的域名：实测在国内网络下恒定返回 4xx，占名额但放不出来
+# 合并时跳过的域名：实测在国内网络下恒定放不出来，占名额但让电视转圈
 # （jmp2.uk 是 Pluto TV 的区域跳转，缺地区参数一律 400）
-EXTRA_LIVE_SKIP_HOSTS = ('jmp2.uk',)
+# 2026-12-19：live.264788.xyz 的央视付费剧场（第一剧场/怀旧剧场/兵器科技等）
+# 全线 302 跳到 error_account_pirated.mp4（"盗版受害者"推广页），不是视频流，
+# 电视点进去一直转圈。这批来自主源 vbskycn，故新增全局过滤（见 filter_blocked_hosts）。
+EXTRA_LIVE_SKIP_HOSTS = ('jmp2.uk', '264788.xyz')
 
 # 国内频道源：(标签, m3u 地址, 最多并入条数)
 # 2026-12-19：Guovin@gd 自 2026-08-27 停更（实测内容冻结近 4 个月，抽样可用率仅 32%），
@@ -1049,6 +1052,28 @@ def set_group(extinf, group):
     return extinf[:idx] + ' group-title="%s"' % group + extinf[idx:]
 
 
+def filter_blocked_hosts(text):
+    """全局剔除黑名单域名的频道（主源和额外源统一过滤）。
+
+    EXTRA_LIVE_SKIP_HOSTS 原来只在并入额外源时生效，主源 vbskycn 里的死链
+    （如 live.264788.xyz 的 302 推广页）会漏网。这里在主源进入 merge 前先洗一遍。
+    """
+    blocks = parse_m3u_blocks(text)
+    header = text.splitlines()[0].strip() if text.strip() else '#EXTM3U'
+    out, dropped = [header], 0
+    for extinf, middle, url in blocks:
+        host = url.split('//', 1)[-1].split('/', 1)[0].split(':')[0].lower()
+        if any(host == h or host.endswith('.' + h) for h in EXTRA_LIVE_SKIP_HOSTS):
+            dropped += 1
+            continue
+        out.append(extinf)
+        out.extend(middle)
+        out.append(url)
+    if dropped:
+        log("全局黑名单过滤：剔除 %d 条（域名 %s）" % (dropped, ','.join(EXTRA_LIVE_SKIP_HOSTS)))
+    return '\n'.join(out) + '\n'
+
+
 def merge_extra_live(main_text):
     """把国外频道源并入主直播列表，按 URL 去重，并给它们单独分组"""
     blocks = parse_m3u_blocks(main_text)
@@ -1414,6 +1439,7 @@ def refresh_live():
         # 主列表拉不到时更要洗一遍：留着旧的带凭据文件继续推上去，等于今天照样泄露。
         scrub_files_in_place((live_path, LIVE_LIGHT_PATH))
         return False
+    content = filter_blocked_hosts(content)
     merged = merge_extra_live(content)
     # 同名频道（央视/卫视）多线路测速择快：HF CDN 源与 vbskycn 同名，
     # 不择优则电视可能选到个人 IP 慢节点（CCTV8 144KB/s 一直转圈）。
