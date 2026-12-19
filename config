@@ -60,6 +60,10 @@
     {
       "name": "🚀高天流云",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
+    },
+    {
+      "name": "自建点播补充(百度/光速/金鹰)",
+      "url": "https://gitee.com/tan-jianlin/ysc/raw/master/vod_extra.json"
     }
   ]
 }
