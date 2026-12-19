@@ -98,10 +98,9 @@ LIVE_FEED_MIRRORS = [
     ('testingcf', 'https://testingcf.jsdelivr.net/gh/tan-jianlin/ysc@master/%s'),
     ('gcore', 'https://gcore.jsdelivr.net/gh/tan-jianlin/ysc@master/%s'),
     ('ghfast', 'https://ghfast.top/https://raw.githubusercontent.com/tan-jianlin/ysc/master/%s'),
-    # GitHub Pages：2026-10-20 通过 API 开通，cdn 走 Fastly、域名与 raw.githubusercontent 完全分开。
-    # 实测 live_light.m3u 200 / 262561B / 1180 条。它的价值在于"raw 域名被墙时还有一条路"，
-    # 而且推送后会自动重新构建，不需要额外维护。
-    ('pages', 'https://tan-jianlin.github.io/ysc/%s'),
+    # 2026-12-19 移除 GitHub Pages 线路：仓库 Pages 的发布源是 lottery 分支（抽奖页），
+    # 那里的 live_light.m3u 停在 2026-11-03 的旧版（1402 行仍含境外台/死链），
+    # 且没有 live_list.m3u（404）；本脚本从不更新 lottery 分支，留着等于把旧列表当备用推给电视。
     ('gh-proxy', 'https://gh-proxy.com/https://raw.githubusercontent.com/tan-jianlin/ysc/master/%s'),
     ('onmicrosoft', 'https://jsd.onmicrosoft.cn/gh/tan-jianlin/ysc@master/%s'),
     ('jsdmirror', 'https://cdn.jsdmirror.com/gh/tan-jianlin/ysc@master/%s'),
@@ -1574,6 +1573,9 @@ def check_live_feed():
                 local_cnt = len(parse_m3u_blocks(f.read()))
         except Exception:
             local_cnt = 0
+    # 阈值必须跟随本地实际条数：2026-12-19 剔除境外台后 live_list 只剩 375 条，
+    # 写死 500 会把所有正常镜像误判成"条目过少"，自检全部失败、误报电视页空白。
+    min_cnt = max(50, int(local_cnt * 0.8)) if local_cnt else 50
     for host, tpl in LIVE_FEED_MIRRORS:
         url = tpl % 'live_list.m3u'
         try:
@@ -1586,8 +1588,8 @@ def check_live_feed():
             log("  ⚠️ 直播直链内容异常(%s)" % host)
             continue
         cnt = len(parse_m3u_blocks(text))
-        if cnt < 500:
-            log("  ⚠️ 直播直链条目过少(%s)：%d 条" % (host, cnt))
+        if cnt < min_cnt:
+            log("  ⚠️ 直播直链条目过少(%s)：%d 条(<%d)" % (host, cnt, min_cnt))
             continue
         ok_cnt += 1
         log("  直播直链可用：%s（%d 条）" % (host, cnt))
@@ -1689,6 +1691,9 @@ def refresh_live_source():
         except Exception:
             local_cnt = 0
 
+    # 阈值跟随本地实际条数（2026-12-19 剔境外台后 live_light 仅 213 条，
+    # 写死 500 会让所有镜像被拒、live_source.json 永远得不到刷新）
+    min_cnt = max(50, int(local_cnt * 0.8)) if local_cnt else 50
     cands = []
     for host, tpl in LIVE_FEED_MIRRORS:
         url = tpl % LIVE_LIGHT_PATH
@@ -1703,10 +1708,11 @@ def refresh_live_source():
             log("  镜像内容异常(%s)" % host)
             continue
         cnt = len(parse_m3u_blocks(text))
-        if cnt < 500:
-            log("  镜像条目过少(%s)：%d 条" % (host, cnt))
+        if cnt < min_cnt:
+            log("  镜像条目过少(%s)：%d 条(<%d)" % (host, cnt, min_cnt))
             continue
-        stale = bool(local_cnt) and cnt < int(local_cnt * 0.98)
+        # 条数不等即视为缓存偏旧（旧版含境外台反而条数更多，不能只判"更少"）
+        stale = bool(local_cnt) and cnt != local_cnt
         log("  镜像可用 %s：%d 条，%.1fs%s" % (host, cnt, cost, "（缓存偏旧）" if stale else ""))
         cands.append({'host': host, 'url': url, 'cnt': cnt, 'cost': cost, 'stale': stale})
 
@@ -1715,8 +1721,11 @@ def refresh_live_source():
         return False
 
     # 不按延迟重排：声明顺序就是电视端实测出来的优先级（jsDelivr 主线路在前），
-    # 只把当天取不到的剔除掉。留 5 条：三条 jsDelivr + ghfast（直读最新）+ Pages（独立域名），
+    # 只把当天取不到的剔除掉。但内容最新的（条数与本地一致）排前面，
+    # 仍停留在 CDN 旧缓存的降级为兜底（稳定排序，不改变各自内部优先级）。
+    # 留 5 条：三条 jsDelivr + ghfast（直读最新）+ Pages（独立域名），
     # 再加 publish_independent() 追加的独立托管，一共 6 条，覆盖"CDN 被墙 / 仓库被删"两类事故。
+    cands.sort(key=lambda c: c['stale'])
     cands = cands[:5]
     lives = []
     for i, c in enumerate(cands):
