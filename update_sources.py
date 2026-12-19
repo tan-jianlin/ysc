@@ -164,11 +164,18 @@ LIVE_HEALTH = {}
 # （jmp2.uk 是 Pluto TV 的区域跳转，缺地区参数一律 400）
 EXTRA_LIVE_SKIP_HOSTS = ('jmp2.uk',)
 
-# 补充的国内频道源：(标签, m3u 地址, 最多并入条数)
-# 主源 Guovin@gd 已于 2026-08-27 停止更新，这份 vbskycn 的 IPv4 列表仍在维护，
-# 用来给主源兜底——即使主源冻结，列表每天仍能被刷新补充。
+# 国内频道源：(标签, m3u 地址, 最多并入条数)
+# 2026-12-19：Guovin@gd 自 2026-08-27 停更（实测内容冻结近 4 个月，抽样可用率仅 32%），
+# 已把 refresh_live() 主源切换到本列表第 0 项 vbskycn（当日更新，抽样可用率 62%）。
+# 这里同时保留为"额外并入源"：主源取全量，额外并入时按 cap 再补一次并去重，
+# 即使将来主源再次冻结，这份仍在维护的列表也能继续刷新兜底。
 EXTRA_CHINA_SOURCES = [
+    # 第 0 项 = refresh_live() 主源，务必保持这项是 vbskycn（全量、含地方台）
     ("vbskycn", "https://cdn.jsdelivr.net/gh/vbskycn/iptv@master/tv/iptv4.m3u", 200),
+    # 2026-12-19 新增：HF 的央视/卫视源，23 条走 shangyan-livod-cdn.cmsrict.com 等运营商 CDN。
+    # vbskycn 的央视多为个人 IP（实测 CCTV8 仅 144KB/s，点开转圈）；这份 CCTV8 实测 5546KB/s。
+    # 走 hf-mirror 镜像（huggingface.co 本机连不上）。并入后由 prefer_fast_same_name() 同名测速择优。
+    ("hf-cdn", "https://hf-mirror.com/datasets/junwen-yang/iptv-cctv/resolve/main/cctv.m3u", 200),
 ]
 
 # 候选源池：每次运行都会重新验证，可用且不在 config 的会自动补充（仅保留电视实测可访问的源）
@@ -1265,6 +1272,71 @@ def prune_dead_overseas(text, timeout=5, workers=24):
     return '\n'.join(out) + '\n'
 
 
+def _norm_chn(name):
+    """频道名归一化：CCTV8 / CCTV-8 / CCTV 8 / cctv8电视剧 → cctv8，卫视去空格。
+    用于把不同源的同名频道识别成一条，避免电视上出现多个同名台。"""
+    s = re.sub(r'\s+', '', name).upper()
+    m = re.match(r'^CCTV-?(\d+)', s)
+    if m:
+        return 'CCTV' + str(int(m.group(1)))
+    return re.sub(r'[^\u4e00-\u9fa5A-Z0-9]', '', s)
+
+
+def prefer_fast_same_name(text, timeout=5, workers=24):
+    """同名频道多线路时测速取最快，剔除慢速重复项。
+
+    2026-12-19 根因：vbskycn 央视大量用个人 IP（CCTV8 仅 144KB/s，点开转圈），
+    HF 的 CDN 源同名频道快 40 倍。merge_extra_live 只按 URL 去重，同名慢快两条
+    并存，电视选哪条不确定。这里把同名频道的所有线路实测一遍，只留最快的那条。
+    只动央视/卫视分组，地方台/境外台不碰；全部不可用时保留原样（防网络异常误删）。
+    """
+    blocks = parse_m3u_blocks(text)
+    if not blocks:
+        return text
+    header = text.splitlines()[0].strip() if text.strip() else '#EXTM3U'
+    # 按归一化频道名收集候选索引（只处理央视/卫视组，这两个组才有跨源重复）
+    groups = {}
+    for idx, (extinf, _middle, url) in enumerate(blocks):
+        m = re.search(r'group-title="([^"]*)"', extinf)
+        g = m.group(1) if m else ''
+        if g not in ('央视频道', '卫视频道', '📺央视频道', '📡卫视频道'):
+            continue
+        name = extinf.rsplit(',', 1)[-1].strip()
+        groups.setdefault(_norm_chn(name), []).append(idx)
+    dup = {k: v for k, v in groups.items() if len(v) > 1}
+    if not dup:
+        return text
+    targets = [(k, idx, blocks[idx][2]) for k, idxs in dup.items() for idx in idxs]
+    rates = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        for (k, idx, url), r in zip(targets, ex.map(lambda t: _probe_stream(t[2], timeout), targets)):
+            rates[idx] = r
+    drop = set()
+    for k, idxs in dup.items():
+        best = max(idxs, key=lambda i: rates.get(i, 0))
+        # 只有最快那条确实可用（>门槛）才剔除其余；全不可用则保留原样
+        if rates.get(best, 0) <= 0:
+            continue
+        for i in idxs:
+            if i != best:
+                drop.add(i)
+        log("  同名优选 %s：%d 条→留最快 %.0f KB/s"
+            % (k, len(idxs), rates[best] / 1024))
+    if not drop:
+        return text
+    out = [header]
+    for idx, (extinf, middle, url) in enumerate(blocks):
+        if idx in drop:
+            continue
+        out.append(extinf)
+        out.extend(middle)
+        out.append(url)
+    log("同名频道测速择优：%d 组同名，剔除 %d 条慢速重复"
+        % (len(dup), len(drop)))
+    LIVE_HEALTH['same_name'] = "同名频道 %d 组择优，剔除 %d 条慢速" % (len(dup), len(drop))
+    return '\n'.join(out) + '\n'
+
+
 def scrub_live_privates(text):
     """删掉查询参数里绑定具体账号/机顶盒的频道，并剥掉实测无害的冗余参数。
 
@@ -1335,7 +1407,7 @@ def scrub_files_in_place(paths):
 def refresh_live():
     """直播保鲜：拉取主列表 + 并入国外频道，更新本地列表后随下次 push 同步线上"""
     live_path = os.path.join(BASE_DIR, 'live_list.m3u')
-    src = "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
+    src = EXTRA_CHINA_SOURCES[0][1]  # vbskycn IPv4 列表：2026-12-19 实测每日更新，替换已停更的 Guovin@gd
     content = fetch(src, limit=LIVE_DOWNLOAD_LIMIT)
     if not (content and content.lstrip().startswith('#EXTM3U') and len(content) > 5000):
         log("直播列表更新失败，保留现有列表")
@@ -1343,6 +1415,9 @@ def refresh_live():
         scrub_files_in_place((live_path, LIVE_LIGHT_PATH))
         return False
     merged = merge_extra_live(content)
+    # 同名频道（央视/卫视）多线路测速择快：HF CDN 源与 vbskycn 同名，
+    # 不择优则电视可能选到个人 IP 慢节点（CCTV8 144KB/s 一直转圈）。
+    merged = prefer_fast_same_name(merged)
     merged = prune_dead_overseas(merged)
     merged = reorder_groups(merged)
     # 清洗必须在这一步：live_list 和由它派生的 live_light 都会带上游夹带的账号凭据，
