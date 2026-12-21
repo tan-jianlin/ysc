@@ -7,7 +7,7 @@
     },
     {
       "name": "TVBox官方聚合",
-      "url": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"
     },
     {
       "name": "小马源",
@@ -64,6 +64,10 @@
     {
       "name": "自建点播补充(百度/光速/金鹰)",
       "url": "https://gitee.com/tan-jianlin/ysc/raw/master/vod_extra.json"
+    },
+    {
+      "name": "短剧/漫剧聚合",
+      "url": "https://gitee.com/tan-jianlin/ysc/raw/master/vod_duanju.json"
     }
   ]
 }
