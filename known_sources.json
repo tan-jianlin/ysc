@@ -2,68 +2,69 @@
   "https://szyyds.cn/tv/x.json": {
     "first_seen": "2026-10-20",
     "name": "小马源",
-    "last_ok": "2026-12-17",
+    "last_ok": "2026-12-21",
     "retired": false,
-    "last_try": "2026-12-17"
+    "last_try": "2026-12-21"
   },
   "https://api.hgyx.vip/hgyx.json": {
     "first_seen": "2026-10-20",
     "name": "HGYX影视",
-    "last_ok": "2026-11-04",
-    "retired": false,
-    "last_try": "2026-12-17",
-    "last_fail": "2026-12-17"
+    "last_ok": "2026-12-21",
+    "last_try": "2026-12-21",
+    "last_fail": "2026-12-17",
+    "waiting": true,
+    "last_full": "2026-12-21"
   },
   "http://xhztv.top/4k.json": {
     "first_seen": "2026-10-20",
     "name": "聚玩盒子4K",
-    "last_ok": "2026-12-17",
+    "last_ok": "2026-12-21",
     "retired": false,
-    "last_try": "2026-12-17"
+    "last_try": "2026-12-21"
   },
   "https://9280.kstore.space/wex.json": {
     "first_seen": "2026-10-20",
     "name": "王二小备用",
-    "last_ok": "2026-12-17",
+    "last_ok": "2026-12-21",
     "retired": false,
-    "last_try": "2026-12-17"
+    "last_try": "2026-12-21"
   },
   "https://6758.kstore.space/1.json": {
     "first_seen": "2026-10-20",
     "name": "青龙",
-    "last_ok": "2026-12-17",
+    "last_ok": "2026-12-21",
     "retired": false,
-    "last_try": "2026-12-17"
+    "last_try": "2026-12-21"
   },
   "https://jihulab.com/mengzhu2/ysc/-/raw/main/YSC.json": {
     "first_seen": "2026-10-20",
     "name": "YSC全量源",
-    "last_ok": "2026-12-17",
+    "last_ok": "2026-12-21",
     "retired": false,
-    "last_try": "2026-12-17"
+    "last_try": "2026-12-21"
   },
   "https://jihulab.com/ygbh1/box/-/raw/main/dcang/dc.json": {
     "first_seen": "2026-10-20",
     "name": "月光宝盒",
-    "last_ok": "2026-12-17",
+    "last_ok": "2026-12-21",
     "retired": false,
-    "last_try": "2026-12-17"
+    "last_try": "2026-12-21"
   },
   "http://ztha.top/TVBox/GYCK.json": {
     "first_seen": "2026-10-20",
     "name": "挺好分享",
-    "last_ok": "2026-12-17",
+    "last_ok": "2026-12-21",
     "retired": false,
-    "last_try": "2026-12-17"
+    "last_try": "2026-12-21"
   },
   "http://home.jundie.top:81/top98.json": {
     "first_seen": "2026-10-20",
     "name": "🚀俊佬在线",
-    "last_ok": "2026-10-31",
-    "last_try": "2026-12-17",
-    "last_full": "2026-10-31",
-    "waiting": true,
-    "last_fail": "2026-12-17"
+    "last_ok": "2026-12-21",
+    "last_try": "2026-12-21",
+    "last_full": "2026-12-21",
+    "last_fail": "2026-12-17",
+    "waiting": true
   },
   "http://xmbjm.fh4u.org/dc.txt": {
     "first_seen": "2026-10-20",
@@ -99,24 +100,24 @@
   "http://tvbox.王二小放牛娃.top": {
     "first_seen": "2026-10-20",
     "name": "🚀王二小线",
-    "last_ok": "2026-12-17",
-    "last_try": "2026-12-17",
-    "last_full": "2026-12-17",
+    "last_ok": "2026-12-21",
+    "last_try": "2026-12-21",
+    "last_full": "2026-12-21",
     "waiting": true
   },
   "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/jsm.json": {
     "first_seen": "2026-10-20",
     "name": "jsm大而全",
-    "last_ok": "2026-12-17",
+    "last_ok": "2026-12-21",
     "retired": false,
-    "last_try": "2026-12-17"
+    "last_try": "2026-12-21"
   },
   "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/fty.json": {
     "first_seen": "2026-10-20",
     "name": "饭太硬fty",
-    "last_ok": "2026-11-03",
-    "last_full": "2026-11-03",
-    "last_try": "2026-11-03",
+    "last_ok": "2026-12-21",
+    "last_full": "2026-12-21",
+    "last_try": "2026-12-21",
     "waiting": true
   },
   "https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/xiaosa/api.json": {
@@ -130,17 +131,17 @@
   "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json": {
     "first_seen": "2026-10-20",
     "name": "🚀高天流云",
-    "last_ok": "2026-12-17",
+    "last_ok": "2026-12-21",
     "last_full": "2026-11-03",
-    "last_try": "2026-12-17",
+    "last_try": "2026-12-21",
     "retired": false
   },
   "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json": {
     "first_seen": "2026-10-20",
     "name": "香雅情",
-    "last_ok": "2026-11-03",
-    "last_full": "2026-11-03",
-    "last_try": "2026-11-03",
+    "last_ok": "2026-12-21",
+    "last_full": "2026-12-21",
+    "last_try": "2026-12-21",
     "waiting": true
   },
   "http://52bsj.vip:81/api/v3/file/get/29899/box2.json?sign=3cVyKZQr3lFAwdB3HK-A7h33e0MnmG6lLB9oWlvSNnM%3D%3A0": {
@@ -226,57 +227,57 @@
   "https://raw.iqiq.io/kebedd69/TVbox-interface/main/%E7%94%9C%E8%9C%9C.json": {
     "first_seen": "2026-10-20",
     "name": "💎甜蜜线路",
-    "last_try": "2026-11-02",
-    "last_fail": "2026-11-02",
-    "probe_fail": 3,
+    "last_try": "2026-12-21",
+    "last_fail": "2026-12-21",
+    "probe_fail": 4,
     "retired": true
   },
   "https://raw.iqiq.io/liu673cn/box/main/m.json": {
     "first_seen": "2026-10-20",
     "name": "🍸老刘备〔多条线路〕",
-    "last_try": "2026-11-02",
-    "last_fail": "2026-11-02",
-    "probe_fail": 3,
+    "last_try": "2026-12-21",
+    "last_fail": "2026-12-21",
+    "probe_fail": 4,
     "retired": true
   },
   "http://js.134584.xyz/json/pp87.json": {
     "first_seen": "2026-10-20",
     "name": "💨白嫖线路〔多条线路〕",
-    "last_try": "2026-11-02",
-    "last_fail": "2026-11-02",
-    "probe_fail": 3,
+    "last_try": "2026-12-21",
+    "last_fail": "2026-12-21",
+    "probe_fail": 4,
     "retired": true
   },
   "http://www.dmtv.ml/mao/single.json": {
     "first_seen": "2026-10-20",
     "name": "🧗‍♀️乱世〔多条线路〕",
-    "last_try": "2026-11-02",
-    "last_fail": "2026-11-02",
-    "probe_fail": 3,
+    "last_try": "2026-12-21",
+    "last_fail": "2026-12-21",
+    "probe_fail": 4,
     "retired": true
   },
   "http://maoyingshi.cc/tvbox/云星日记/1.m3u8": {
     "first_seen": "2026-10-20",
     "name": "☁️云星家庭〔纯绿色家庭版〕",
-    "last_try": "2026-11-02",
-    "last_fail": "2026-11-02",
-    "probe_fail": 3,
+    "last_try": "2026-12-21",
+    "last_fail": "2026-12-21",
+    "probe_fail": 4,
     "retired": true
   },
   "https://agit.ai/relax/adcc/raw/branch/master/tvbox.json": {
     "first_seen": "2026-10-20",
     "name": "😵巧技接口〔多条线路〕",
-    "last_try": "2026-11-03",
-    "last_fail": "2026-11-03",
-    "probe_fail": 3,
+    "last_try": "2026-12-21",
+    "last_fail": "2026-12-21",
+    "probe_fail": 4,
     "retired": true
   },
   "https://ztha.top/TVBox/thdjk.json": {
     "first_seen": "2026-10-20",
     "name": "📛挺好分享",
-    "last_try": "2026-12-17",
-    "last_ok": "2026-12-17",
-    "last_full": "2026-12-17",
+    "last_try": "2026-12-21",
+    "last_ok": "2026-12-21",
+    "last_full": "2026-12-21",
     "waiting": true
   },
   "http://tv.nxog.top/m": {
@@ -410,9 +411,9 @@
   "http://hucongrong.web3v.work/风水/fxz/fxz.json": {
     "first_seen": "2026-10-20",
     "name": "🚀分享者线",
-    "last_try": "2026-12-17",
-    "last_ok": "2026-12-17",
-    "last_full": "2026-12-17",
+    "last_try": "2026-12-21",
+    "last_ok": "2026-12-21",
+    "last_full": "2026-12-21",
     "waiting": true
   },
   "https://github.moeyy.xyz/https://raw.githubusercontent.com/liu673cn/box/main/m.json": {
@@ -490,8 +491,8 @@
   "https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json": {
     "first_seen": "2026-10-22",
     "name": "SVIP📚在线",
-    "last_try": "2026-12-17",
-    "last_ok": "2026-12-17",
+    "last_try": "2026-12-21",
+    "last_ok": "2026-12-21",
     "retired": false
   },
   "https://gh.jasonzeng.dev/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json": {
@@ -547,8 +548,8 @@
   "https://clun.top/box.json": {
     "first_seen": "2026-10-23",
     "name": "Clun📚在线",
-    "last_try": "2026-12-17",
-    "last_ok": "2026-12-17",
+    "last_try": "2026-12-21",
+    "last_ok": "2026-12-21",
     "retired": false
   },
   "http://ok321.top/ok": {
@@ -568,8 +569,8 @@
   "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json": {
     "first_seen": "2026-10-24",
     "name": "心魔📚在线",
-    "last_try": "2026-12-17",
-    "last_ok": "2026-12-17",
+    "last_try": "2026-12-21",
+    "last_ok": "2026-12-21",
     "retired": false
   },
   "http://2883.kstore.space/nzk/nzk0722.json": {
@@ -582,8 +583,8 @@
   "http://szyyds.cn/tv/x.json": {
     "first_seen": "2026-10-24",
     "name": "小马📚在线",
-    "last_try": "2026-12-17",
-    "last_ok": "2026-12-17",
+    "last_try": "2026-12-21",
+    "last_ok": "2026-12-21",
     "retired": false
   },
   "https://fmbox.cc": {
@@ -603,15 +604,15 @@
   "https://cdn.jsdelivr.net/gh/Lightconer/tvbox-ysc-config@main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json": {
     "first_seen": "2026-12-17",
     "name": "Lightconer聚合(每日自动更新)",
-    "last_try": "2026-12-17",
-    "last_ok": "2026-12-17",
+    "last_try": "2026-12-21",
+    "last_ok": "2026-12-21",
     "retired": false
   },
   "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json": {
     "first_seen": "2026-12-17",
     "name": "TVBox官方聚合",
-    "last_try": "2026-12-17",
-    "last_ok": "2026-12-17",
+    "last_try": "2026-12-21",
+    "last_ok": "2026-12-21",
     "retired": false
   },
   "https://cdn.qiaoji8.com/tvbox.json": {
@@ -619,5 +620,12 @@
     "name": "巧儿影视",
     "last_try": "2026-12-17",
     "last_fail": "2026-12-17"
+  },
+  "https://gitee.com/tan-jianlin/ysc/raw/master/vod_extra.json": {
+    "first_seen": "2026-12-21",
+    "name": "自建点播补充(百度/光速/金鹰)",
+    "last_try": "2026-12-21",
+    "last_ok": "2026-12-21",
+    "retired": false
   }
 }

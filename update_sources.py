@@ -44,7 +44,7 @@ PASTE_RS = 'https://paste.rs'
 LIVE_SOURCE_STATUS_KEY = 'https://gitee.com/tan-jianlin/ysc/raw/master/live_source.json'
 
 MAX_FAIL_DAYS = 3            # 连续失败天数阈值，达到后自动剔除
-MAX_SOURCES = 15             # config 中最多保留的源数量
+MAX_SOURCES = 16             # config 中最多保留的源数量（2026-12-20: 15->16, 容纳自建点播补充 vod_extra）
 
 # ---------------- 淘汰与复活策略（2026-10-20 重构） ----------------
 # 旧版 BLOCKLIST 是一张只进不出的硬编码名单：某个源因为"当时确实不行"被写进去，
