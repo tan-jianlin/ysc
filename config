@@ -42,6 +42,10 @@
       "url": "http://szyyds.cn/tv/x.json"
     },
     {
+      "name": "短剧/漫剧聚合",
+      "url": "https://gitee.com/tan-jianlin/ysc/raw/master/vod_duanju.json"
+    },
+    {
       "name": "王二小备用",
       "url": "https://9280.kstore.space/wex.json"
     },
@@ -64,10 +68,6 @@
     {
       "name": "自建点播补充(百度/光速/金鹰)",
       "url": "https://gitee.com/tan-jianlin/ysc/raw/master/vod_extra.json"
-    },
-    {
-      "name": "短剧/漫剧聚合",
-      "url": "https://gitee.com/tan-jianlin/ysc/raw/master/vod_duanju.json"
     }
   ]
 }
