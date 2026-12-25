@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-23 12:49:39",
+  "updated": "2026-12-25 12:49:58",
   "note": "GitHub 之外的最后一条退路；拉取较慢（约 11s/169KB），仅在前四条全挂时使用",
   "urls": {
-    "live_light.m3u": "https://paste.rs/mK2UZ",
-    "live_source.json": "https://paste.rs/870XO",
-    "config": "https://paste.rs/c16Np"
+    "live_light.m3u": "https://paste.rs/pkotL",
+    "live_source.json": "https://paste.rs/QDKhj",
+    "config": "https://paste.rs/ZwbwU"
   }
 }
