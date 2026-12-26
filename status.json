@@ -45,10 +45,10 @@
   },
   "https://gitee.com/tan-jianlin/ysc/raw/master/live_source.json": {
     "name": "电视直播",
-    "last_ok": "2026-12-25",
+    "last_ok": "2026-12-26",
     "fail_days": 0,
     "status": "ok",
-    "note": "直播OK | 境外频道 24% 可播(11/46)"
+    "note": "直播OK | 境外体检未生效(仅4%可用,疑本机网络异常,已保留原样)"
   },
   "https://jihulab.com/mengzhu2/ysc/-/raw/main/YSC.json": {
     "name": "YSC全量源",
