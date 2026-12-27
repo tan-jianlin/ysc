@@ -10,10 +10,6 @@
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"
     },
     {
-      "name": "小马源",
-      "url": "https://szyyds.cn/tv/x.json"
-    },
-    {
       "name": "YSC全量源",
       "url": "https://jihulab.com/mengzhu2/ysc/-/raw/main/YSC.json"
     },
@@ -36,10 +32,6 @@
     {
       "name": "心魔📚在线",
       "url": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json"
-    },
-    {
-      "name": "小马📚在线",
-      "url": "http://szyyds.cn/tv/x.json"
     },
     {
       "name": "短剧/漫剧聚合",
@@ -68,6 +60,14 @@
     {
       "name": "自建点播补充(百度/光速/金鹰)",
       "url": "https://gitee.com/tan-jianlin/ysc/raw/master/vod_extra.json"
+    },
+    {
+      "name": "📛挺好分享",
+      "url": "https://ztha.top/TVBox/thdjk.json"
+    },
+    {
+      "name": "🚀王二小线",
+      "url": "http://tvbox.王二小放牛娃.top"
     }
   ]
 }
