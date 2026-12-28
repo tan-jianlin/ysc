@@ -6,10 +6,6 @@
       "url": "https://cdn.jsdelivr.net/gh/Lightconer/tvbox-ysc-config@main/output/%E5%8D%95%E4%BB%93%E8%81%9A%E5%90%88.json"
     },
     {
-      "name": "TVBox官方聚合",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"
-    },
-    {
       "name": "YSC全量源",
       "url": "https://jihulab.com/mengzhu2/ysc/-/raw/main/YSC.json"
     },
@@ -38,6 +34,14 @@
       "url": "https://gitee.com/tan-jianlin/ysc/raw/master/vod_duanju.json"
     },
     {
+      "name": "小马源",
+      "url": "https://szyyds.cn/tv/x.json"
+    },
+    {
+      "name": "TVBox官方聚合",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json"
+    },
+    {
       "name": "王二小备用",
       "url": "https://9280.kstore.space/wex.json"
     },
@@ -64,10 +68,6 @@
     {
       "name": "📛挺好分享",
       "url": "https://ztha.top/TVBox/thdjk.json"
-    },
-    {
-      "name": "🚀王二小线",
-      "url": "http://tvbox.王二小放牛娃.top"
     }
   ]
 }
